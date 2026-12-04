@@ -51,7 +51,7 @@ Direct access to the mappings file directory: [https://current.geneontology.org/
           + Cardinality: n:n 
      + **Related database cross references**: The concept represented by the cross-reference is broad in some aspect, narrow in another. 
           + Cardinality: n:n 
-+ Cross references deprecated in the source database should not be included in GO. 
++ Cross references deprecated in the source database are not be included in GO. 
 
 ## Mapping types in the ontology files
 The type of each mapping is given on the GO term as a property value using the [SKOS](https://www.w3.org/TR/skos-reference/#mapping){:target="blank"} mapping vocabulary:
@@ -88,8 +88,6 @@ property_value: skos:narrowMatch RHEA:36175
 Not every `xref` has a corresponding SKOS property value: cross-references without one have not been assigned a mapping type.
 
 The header of the OBO file contains `idspace` tags giving the URI expansion of each cross-reference prefix (for example `idspace: EC http://purl.uniprot.org/enzyme/`), which can be used to convert mapping values to URIs.
-
-These additions were announced in [go-announcements#1040](https://github.com/geneontology/go-announcements/issues/1040){:target="blank"}.
 
 ## Using and citing cross-references and mappings
 If you have used a mapping in a publication or presentation, please ensure that you cite both the GO knowledgebase and the source of the mapping. See the [GO citation guide](/docs/go-citation-policy/) for citing the GO knowledgebase.
