@@ -53,6 +53,44 @@ Direct access to the mappings file directory: [https://current.geneontology.org/
           + Cardinality: n:n 
 + Cross references deprecated in the source database should not be included in GO. 
 
+## Mapping types in the ontology files
+The type of each mapping is given on the GO term as a property value using the [SKOS](https://www.w3.org/TR/skos-reference/#mapping){:target="blank"} mapping vocabulary:
+
+| **Mapping type** | **SKOS property** | **Also listed as `xref` and in the x2go files?** |
+|---------|---------|---------|
+| Exact | `skos:exactMatch` | Yes |
+| Narrow (the external concept is more specific than the GO term) | `skos:narrowMatch` | Yes |
+| Broad (the external concept is more general than the GO term) | `skos:broadMatch` | No |
+| Related | `skos:relatedMatch` | No |
+
+Exact and narrow mappings continue to be provided as `xref` values, matching the mappings in the external2go files listed above. **Broad and related mappings are only available as SKOS property values**: a tool that reads only the `xref` tags, or only the x2go files, will not see them.
+
+For example, in the OBO file:
+
+```
+[Term]
+id: GO:0000140
+name: acylglycerone-phosphate reductase (NADP+) activity
+...
+xref: EC:1.1.1.101
+xref: MetaCyc:ACYLGLYCERONE-PHOSPHATE-REDUCTASE-RXN
+xref: MetaCyc:RXN-15046
+xref: RHEA:17341
+xref: RHEA:36175
+...
+property_value: skos:exactMatch EC:1.1.1.101
+property_value: skos:exactMatch MetaCyc:ACYLGLYCERONE-PHOSPHATE-REDUCTASE-RXN
+property_value: skos:exactMatch RHEA:17341
+property_value: skos:narrowMatch MetaCyc:RXN-15046
+property_value: skos:narrowMatch RHEA:36175
+```
+
+Not every `xref` has a corresponding SKOS property value: cross-references without one have not been assigned a mapping type.
+
+The header of the OBO file contains `idspace` tags giving the URI expansion of each cross-reference prefix (for example `idspace: EC http://purl.uniprot.org/enzyme/`), which can be used to convert mapping values to URIs.
+
+These additions were announced in [go-announcements#1040](https://github.com/geneontology/go-announcements/issues/1040){:target="blank"}.
+
 ## Using and citing cross-references and mappings
 If you have used a mapping in a publication or presentation, please ensure that you cite both the GO knowledgebase and the source of the mapping. See the [GO citation guide](/docs/go-citation-policy/) for citing the GO knowledgebase.
 
